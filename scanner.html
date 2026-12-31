@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECUShield Offline Forensics Scanner — Funcționează 100% Fără Server &amp; Offline</title>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --accent:#f97316; --blue:#38bdf8; --green:#22c55e; --yellow:#facc15; --red:#ef4444; --txt:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:radial-gradient(circle at 50% -10%, #172554 0%, var(--bg) 55%); color:var(--txt); line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:20px 18px 46px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+    .badge { background:var(--accent); color:#fff; font-weight:900; padding:5px 10px; border-radius:8px; font-size:12.5px; }
+    .pill { display:inline-block; background:rgba(34,197,94,.14); border:1px solid rgba(34,197,94,.4); color:#4ade80; padding:4px 12px; border-radius:99px; font-size:12.5px; font-weight:700; }
+    .box { background:var(--card); border:2px dashed #3b82f6; border-radius:16px; padding:22px; margin:20px 0; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:720px){ .grid2{ grid-template-columns:1fr; } }
+    .in { background:#070b14; border:1px solid var(--border); padding:12px; border-radius:10px; }
+    label { display:block; font-size:13px; font-weight:700; margin-bottom:6px; }
+    input[type=file] { width:100%; color:var(--muted); }
+    .btn { background:linear-gradient(135deg,var(--accent),#ea580c); color:#fff; border:none; padding:13px 24px; border-radius:10px; font-size:15px; font-weight:800; cursor:pointer; }
+    .btn-mini { background:rgba(56,189,248,.12); color:var(--blue); border:1px solid rgba(56,189,248,.35); padding:5px 10px; border-radius:7px; cursor:pointer; font-size:12px; font-weight:700; text-decoration:none; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px; overflow-x:auto; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+    .stat { background:#070b14; border:1px solid var(--border); border-radius:11px; padding:13px; }
+    .k { font-size:11px; text-transform:uppercase; color:var(--muted); }
+    .v { font-size:16.5px; font-weight:800; margin-top:4px; word-break:break-word; }
+    .hm { display:grid; grid-template-columns:repeat(128,1fr); gap:1px; background:#070b14; padding:7px; border-radius:9px; border:1px solid var(--border); height:58px; }
+    .hm-c { border-radius:2px; cursor:pointer; }
+    .hex { font-family:Consolas,monospace; font-size:12px; background:#070b14; border:1px solid var(--border); border-radius:9px; padding:10px; overflow-x:auto; line-height:1.55; }
+    .hr { display:grid; grid-template-columns:78px 1fr 1fr; gap:10px; }
+    .diff-r { background:rgba(239,68,68,.09); }
+    .chg { background:rgba(239,68,68,.45); color:#fef08a; font-weight:800; padding:0 2px; border-radius:2px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
+    code { background:rgba(255,255,255,.07); padding:2px 6px; border-radius:4px; font-family:Consolas,monospace; }
+    .cta { background:linear-gradient(135deg,#1e1b4b,#0f172a); border:2px solid var(--yellow); border-radius:14px; padding:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .cta a { background:var(--yellow); color:#070b14; text-decoration:none; font-weight:900; padding:12px 20px; border-radius:10px; }
+    @media print { .box, .cta, header a { display:none; } body { background:#fff; color:#000; } .panel,.stat { background:#fff; border-color:#ccc; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;">
+      <span class="badge">ECUSHIELD</span><span>Offline ECU Forensics PRO</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="pill">● 100% Client-Side • Zero Server • Merge și Offline</span>
+      <a class="btn-mini" href="./index.html">← Înapoi</a>
+    </div>
+  </header>
+
+  <div class="box">
+    <h1 style="margin:0 0 6px;font-size:24px;">Analizează local orice fișier .BIN / .ORI / .MOD (nu se încarcă pe niciun server!)</h1>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">Funcționează 24/7 direct în browser — chiar și cu laptopul oprit (pe GitHub Pages) sau salvat pe PC cu dublu-clic fără internet.</p>
+    <div class="grid2">
+      <div class="in"><label>1. Fișier Modificat / Citit (.BIN) *</label><input type="file" id="fMod" accept=".bin,.ori,.mod" /></div>
+      <div class="in"><label>2. Opțional: Fișier Original ORI (pt. Heatmap, DTC-Wipe &amp; Hex Diff)</label><input type="file" id="fOri" accept=".bin,.ori" /></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn" onclick="runScan()">🔍 Scanează Local (Instant)</button>
+      <button class="btn-mini" style="padding:11px 14px;" onclick="window.print()">🖨️ Export PDF / Tipărește</button>
+    </div>
+  </div>
+
+  <div id="out" style="display:none;">
+    <div class="panel">
+      <div class="cards">
+        <div class="stat"><div class="k">Familie ECU &amp; Încredere</div><div class="v" id="oFam">-</div><div id="oConf" style="font-size:12.5px;color:#4ade80;margin-top:4px;"></div></div>
+        <div class="stat"><div class="k">Markeri HW / SW / EPK</div><div id="oMarkers" style="font-size:12px;margin-top:4px;"></div></div>
+        <div class="stat"><div class="k">Checksum Descriptor</div><div id="oChk" style="font-size:12.5px;margin-top:4px;"></div></div>
+        <div class="stat"><div class="k">Diff ORI vs MOD</div><div class="v" id="oDiff">-</div><div id="oSusp" style="font-size:12px;color:var(--muted);margin-top:4px;"></div></div>
+      </div>
+
+      <h3 style="margin:6px 0;">🔥 Heatmap Modificări ORI vs MOD (clic pe bară → salt în Hex Diff)</h3>
+      <div class="hm" id="oHm"></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:Consolas,monospace;margin-top:4px;">
+        <span>0x000000</span><span>Albastru: mic · Galben: mediu · Roșu: dens / posibil ZERO_WIPE</span><span id="oEnd">EOF</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 8px;">📍 Regiuni Contigue Modificate &amp; Modificări Suspecte</h3>
+      <table><thead><tr><th>#</th><th>Interval Hex</th><th>Mărime</th><th>Clasificare</th><th>Hex</th></tr></thead><tbody id="oRegs"></tbody></table>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h3 style="margin:0;">🧬 Hex Diff Sincronizat (ORI vs MOD)</h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="hxOff" value="0x000000" style="width:105px;background:#070b14;border:1px solid #334155;color:#fff;padding:5px 8px;border-radius:7px;font-family:Consolas,monospace;" />
+          <button class="btn-mini" onclick="showHex()">Salt</button>
+          <button class="btn-mini" onclick="shiftHex(-256)">◀ -256B</button>
+          <button class="btn-mini" onclick="shiftHex(256)">+256B ▶</button>
+        </div>
+      </div>
+      <div class="hex" id="oHex"></div>
+    </div>
+
+    <div class="cta">
+      <div>
+        <div style="font-weight:900;font-size:17px;color:var(--yellow);">Ai găsit un tuning prost, DTC-Wipe sau Checksum invalid?</div>
+        <div style="font-size:13.5px;color:#cbd5e1;">Comandă refacerea profesională OEM-logic (€35–€249) sau pachetul automat Checksum/CVN + .XDF (€25/€49/€99).</div>
+      </div>
+      <a href="https://potecadane.gumroad.com/l/ecushield-rework" target="_blank">🛠️ Comandă Rework (€35–€249) →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const SIGS = [
+  ["Bosch MD1CE100/101 (HD AURIX TC299)", 8192, ["MD1CE100","MD1CE101","MD1CE"]],
+  ["Bosch EDC17CV41-56 (HD TC1797)", 4096, ["EDC17CV41","EDC17CV42","EDC17CV54","EDC17CV"]],
+  ["Bosch EDC7C1/C3/C32/UC31 (MPC5xx BE)", 2048, ["EDC7UC31","EDC7C32","EDC7C3","EDC7"]],
+  ["Continental MCM2/2.1 & ACM2.1 (Actros)", 4096, ["MCM2.1","ACM2.1","MCM2","OM471"]],
+  ["Cummins CM2150-CM2880 (Heavy-Duty)", 4096, ["CM2350","CM2250","CM2150","CUMMINS"]],
+  ["Delphi ETC3 (DAF / PACCAR)", 3072, ["ETC3","PACCAR"]],
+  ["TRW EMS2 / 2.2 / 2.3 / 2.4 (Volvo/Renault)", 4096, ["EMS2.4","EMS2.3","EMS2.2","TRW EMS"]],
+  ["Scania EMS S8 / EMD1", 3072, ["EMS S8","EMD1","SCANIA"]],
+  ["John Deere Phoenix L14-L34", 4096, ["PHOENIX","JOHN DEERE"]],
+  ["CAT ADEM III / IV (A4E4/A5E2)", 3072, ["ADEM","A4E4","A5E2"]],
+  ["Bosch MD1 / MG1 (AURIX TC277/298)", 8192, ["MD1CS","MD1CP","MG1CS","MG1CP"]],
+  ["Bosch EDC17 / MED17 (TriCore)", 2048, ["EDC17","MED17","MEVD17"]],
+  ["Bosch EDC16 (MPC555/562 BE)", 1024, ["EDC16"]],
+  ["Bosch MED9.1 / 9.5 (MPC561 BE)", 2048, ["MED9.1","MED9.5","MED9"]],
+  ["Bosch ME7.x / EDC15 (C167 LE)", 1024, ["ME7.5","ME7.1","ME7.","EDC15"]],
+  ["Continental Simos 12/18/19", 4096, ["SIMOS18","SIMOS 18","SIMOS19","SIMOS12"]],
+  ["Continental SID206-310 / PCR2.1", 4096, ["SID208","SID209","SID310","PCR2.1","5WK9"]],
+  ["Delphi DCM3.5/3.7/6.2/7.1", 4096, ["DCM6.2","DCM7.1","DCM3.7","DCM3.5"]],
+  ["Denso SH7058 / RH850", 1024, ["DENSO","89663-"]],
+  ["Magneti Marelli MJD 6F3/8F3/9DF", 2048, ["MJD","8F3","9DF","6F3"]]
+];
+let MOD = null, ORI = null;
+const hex6 = n => "0x" + n.toString(16).toUpperCase().padStart(6,"0");
+const u32be = (a, o) => ((a[o]<<24)|(a[o+1]<<16)|(a[o+2]<<8)|a[o+3])>>>0;
+
+function findSeq(bytes, seq) {
+  for (let i = 0; i <= bytes.length - seq.length; i++) {
+    let ok = true;
+    for (let j = 0; j < seq.length; j++) if (bytes[i+j] !== seq[j]) { ok = false; break; }
+    if (ok) return i;
+  }
+  return -1;
+}
+function checkEdc16(bytes) {
+  const magic = [0xFA,0xDE,0xCA,0xFE,0xCA,0xFE,0xAF,0xFE];
+  const blocks = [];
+  for (let i = 0x3C; i < bytes.length - 8; i++) {
+    if (bytes[i]===0xFA && bytes[i+1]===0xDE && bytes[i+2]===0xCA && bytes[i+3]===0xFE && bytes[i+4]===0xCA && bytes[i+5]===0xFE && bytes[i+6]===0xAF && bytes[i+7]===0xFE) {
+      const start = i - 0x3C;
+      if (start % 0x1000 === 0) {
+        const sV = u32be(bytes, i-8), eV = u32be(bytes, i-4), end = start + (eV - sV);
+        if (end > start && end < bytes.length && (end+1-start)%4 === 0) {
+          let sum = 0xFADECAFE >>> 0;
+          for (let a = start; a < end; a += 4) sum = (sum + u32be(bytes, a)) >>> 0;
+          blocks.push({ start, end, ok: sum === (0xCAFEAFFE >>> 0) });
+        }
+      }
+    }
+  }
+  return blocks;
+}
+
+async function runScan() {
+  const fm = document.getElementById("fMod").files[0];
+  if (!fm) { alert("Alege întâi fișierul .BIN!"); return; }
+  MOD = new Uint8Array(await fm.arrayBuffer());
+  const fo = document.getElementById("fOri").files[0];
+  ORI = fo ? new Uint8Array(await fo.arrayBuffer()) : null;
+
+  const txt = new TextDecoder("latin1").decode(MOD);
+  const up = txt.toUpperCase();
+  const szKb = Math.floor(MOD.length / 1024);
+
+  let fam = "Generic / Necunoscut", conf = 15, ev = [];
+  for (const [name, typKb, mks] of SIGS) {
+    for (const mk of mks) {
+      const p = up.indexOf(mk);
+      if (p >= 0) { fam = name; conf = 48; ev.push(`${mk} @ ${hex6(p)}`); if (szKb === typKb) { conf += 22; ev.push(`${szKb} KB match`); } break; }
+    }
+    if (ev.length) break;
+  }
+  const edcBlocks = checkEdc16(MOD);
+  if (edcBlocks.length && fam.startsWith("Generic")) { fam = "Bosch EDC16 / EDC7 (MPC5xx BE)"; conf = 70; ev.push("FADECAFE descriptor"); }
+
+  const markers = [];
+  for (const [lbl, rx] of [["BOSCH_HW",/(02[68][01][0-9]{6})/g],["BOSCH_SW",/(103[79][0-9]{6}|10SW[0-9]{6})/g],["SIEMENS_HW",/(?<![0-9A-Z])(5WK9[0-9]{3,5})(?![0-9])/g],["DENSO_SW",/(89663-[A-Z0-9]{5}|275800-[0-9]{4})/g]]) {
+    let m, seen = new Set();
+    while ((m = rx.exec(txt)) !== null && seen.size < 3) {
+      if (!seen.has(m[1])) { seen.add(m[1]); markers.push({ lbl, val: m[1], off: hex6(m.index) }); }
+    }
+  }
+  if (markers.some(x=>x.lbl==="BOSCH_HW")) conf = Math.min(100, conf+10);
+  if (markers.some(x=>x.lbl==="BOSCH_SW")) conf = Math.min(100, conf+12);
+
+  document.getElementById("out").style.display = "block";
+  document.getElementById("oFam").textContent = fam;
+  document.getElementById("oConf").textContent = `Încredere: ${conf}% (${ev.join(" · ") || "heuristic"})`;
+  document.getElementById("oMarkers").innerHTML = markers.length
+    ? markers.map(m => `<div><b>${m.lbl}:</b> <code>${m.val}</code> <button class="btn-mini" onclick="showHex('${m.off}')">@ ${m.off}</button></div>`).join("")
+    : "Niciun marker ASCII HW/SW găsit.";
+
+  if (edcBlocks.length) {
+    const okN = edcBlocks.filter(b=>b.ok).length;
+    document.getElementById("oChk").innerHTML = edcBlocks.map((b,i)=>`<div>Sector ${i}: ${hex6(b.start)}..${hex6(b.end)} — <b style="color:${b.ok?'#4ade80':'#f87171'}">${b.ok?'VALID':'INVALID!'}</b></div>`).join("") + `<div style="margin-top:4px;color:var(--muted);">${okN}/${edcBlocks.length} valide</div>`;
+  } else {
+    const dns = findSeq(MOD, [0x5A,0xA5,0xA5,0x5A]);
+    document.getElementById("oChk").innerHTML = dns >= 0 ? `Denso 0x5AA5A55A detectat @ <code>${hex6(dns)}</code>` : "Fără descriptor EDC16 (pt. MEDC17 TriCore / MD1 CVN folosește ECUShield Cloud).";
+  }
+
+  document.getElementById("oEnd").textContent = hex6(MOD.length);
+  const hmEl = document.getElementById("oHm"), regEl = document.getElementById("oRegs");
+  if (ORI) {
+    const lim = Math.min(ORI.length, MOD.length), B = 128, bSz = Math.max(1, Math.ceil(lim/B));
+    const cnt = new Array(B).fill(0), regs = [];
+    let tot = 0, i = 0;
+    while (i < lim) {
+      if (ORI[i] !== MOD[i]) {
+        const st = i; let en = i+1;
+        while (en < lim) {
+          if (ORI[en] !== MOD[en]) en++;
+          else {
+            let found = false;
+            for (let k = en; k < Math.min(lim, en+8); k++) if (ORI[k] !== MOD[k]) { en = k+1; found = true; break; }
+            if (!found) break;
+          }
+        }
+        let rc = 0, zc = 0, ffc = 0;
+        for (let k = st; k < en; k++) {
+          if (ORI[k] !== MOD[k]) { rc++; cnt[Math.min(B-1, Math.floor(k/bSz))]++; }
+          if (MOD[k] === 0) zc++; if (MOD[k] === 0xFF) ffc++;
+        }
+        tot += rc;
+        const ln = en - st;
+        let cls = "CALIBRATION_EDIT", col = "var(--blue)";
+        if (ln >= 32 && zc >= ln*0.9) { cls = "ZERO_WIPE"; col = "var(--red)"; }
+        else if (ln >= 32 && ffc >= ln*0.9) { cls = "FF_ERASE"; col = "var(--yellow)"; }
+        if (regs.length < 30) regs.push({ id: regs.length+1, st, en, ln, rc, cls, col });
+        i = en;
+      } else i++;
+    }
+    const mx = Math.max(1, ...cnt);
+    hmEl.innerHTML = cnt.map((c, idx) => {
+      const d = c/mx, bg = d<=0 ? "#1e293b" : d<0.35 ? "#38bdf8" : d<0.7 ? "#facc15" : "#ef4444";
+      return `<div class="hm-c" style="background:${bg};" title="${hex6(idx*bSz)} (${c} B)" onclick="showHex('${hex6(idx*bSz)}')"></div>`;
+    }).join("");
+    document.getElementById("oDiff").textContent = `${tot} B (${((tot/lim)*100).toFixed(3)}%)`;
+    document.getElementById("oSusp").textContent = `${regs.filter(r=>r.cls!=="CALIBRATION_EDIT").length} regiuni suspecte din ${regs.length}`;
+    regEl.innerHTML = regs.map(r=>`<tr><td>#${r.id}</td><td><code>${hex6(r.st)}..${hex6(r.en)}</code></td><td>${r.ln} B (${r.rc} diff)</td><td style="font-weight:800;color:${r.col};">${r.cls}</td><td><button class="btn-mini" onclick="showHex('${hex6(r.st)}')">Hex →</button></td></tr>`).join("") || "<tr><td colspan='5'>Fișierele sunt identice!</td></tr>";
+    showHex(regs.length ? hex6(regs[0].st) : "0x000000");
+  } else {
+    hmEl.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;">Încarcă și fișierul ORI pentru Heatmap &amp; diff byte-by-byte</div>`;
+    document.getElementById("oDiff").textContent = "Mod Single-File";
+    document.getElementById("oSusp").textContent = `${szKb} KB`;
+    regEl.innerHTML = "<tr><td colspan='5'>Adaugă fișierul ORI pentru comparare.</td></tr>";
+    showHex(markers.length ? markers[0].off : "0x000000");
+  }
+}
+
+function showHex(offHex) {
+  if (!MOD) return;
+  const inp = document.getElementById("hxOff");
+  if (offHex) inp.value = offHex;
+  const start = Math.max(0, Math.min(MOD.length-16, Math.floor((parseInt(inp.value,16)||0)/16)*16));
+  const end = Math.min(MOD.length, start+256);
+  inp.value = hex6(start);
+  const hasOri = ORI && ORI.length >= end;
+  let out = `<div class="hr" style="color:var(--muted);border-bottom:1px solid #1e293b;font-weight:700;"><span>OFFSET</span><span>${hasOri?'ORI':'HEX (MOD)'}</span><span>${hasOri?'MOD + ASCII':'ASCII'}</span></div>`;
+  for (let a = start; a < end; a += 16) {
+    let oH = "", mH = "", asc = "", diff = false;
+    for (let k = 0; k < 16 && a+k < end; k++) {
+      const mv = MOD[a+k], ov = hasOri ? ORI[a+k] : mv, ch = hasOri && mv !== ov;
+      if (ch) diff = true;
+      oH += `<span class="${ch?'chg':''}">${ov.toString(16).toUpperCase().padStart(2,"0")}</span> `;
+      mH += `<span class="${ch?'chg':''}">${mv.toString(16).toUpperCase().padStart(2,"0")}</span> `;
+      asc += (mv>=32 && mv<=126) ? String.fromCharCode(mv) : ".";
+    }
+    out += `<div class="hr ${diff?'diff-r':''}"><span style="color:var(--blue);font-weight:700;">${hex6(a)}</span><span>${hasOri?oH:mH}</span><span>${hasOri?mH+' <span style="color:#94a3b8;">'+asc+'</span>':asc}</span></div>`;
+  }
+  document.getElementById("oHex").innerHTML = out;
+}
+function shiftHex(d){ showHex(hex6(Math.max(0, (parseInt(document.getElementById("hxOff").value,16)||0)+d))); }
+</script>
+</body>
+</html>
