@@ -1,0 +1,499 @@
+{
+  "library_gb": 39.9,
+  "indexed_definition_and_cal_files": 25914,
+  "extensions": {
+    ".s19": 9234,
+    ".hex": 5648,
+    ".bin": 3679,
+    ".a2l": 3497,
+    ".ols": 1665,
+    ".dam": 842,
+    ".kp": 568,
+    ".odx": 561,
+    ".ori": 202,
+    ".dbc": 12,
+    ".xdf": 6
+  },
+  "families": [
+    {
+      "family": "ME7.5",
+      "count": 1869
+    },
+    {
+      "family": "EDC17CP14_2.4",
+      "count": 425
+    },
+    {
+      "family": "EDC16",
+      "count": 402
+    },
+    {
+      "family": "EDC17CP14_2.2",
+      "count": 331
+    },
+    {
+      "family": "SIMOS16",
+      "count": 284
+    },
+    {
+      "family": "DL382",
+      "count": 246
+    },
+    {
+      "family": "EDC17CP14_2.41",
+      "count": 236
+    },
+    {
+      "family": "EDC15",
+      "count": 219
+    },
+    {
+      "family": "EDC17",
+      "count": 186
+    },
+    {
+      "family": "MED9.1",
+      "count": 183
+    },
+    {
+      "family": "EDC17C46_2.7",
+      "count": 162
+    },
+    {
+      "family": "EDC17CP20_2.2",
+      "count": 147
+    },
+    {
+      "family": "MEVD17.2.3",
+      "count": 142
+    },
+    {
+      "family": "SIMOS18.1",
+      "count": 139
+    },
+    {
+      "family": "ME7.1.1",
+      "count": 134
+    },
+    {
+      "family": "EDC17CP14_2.42",
+      "count": 132
+    },
+    {
+      "family": "ME7.8",
+      "count": 120
+    },
+    {
+      "family": "EDC17CP20_2.5",
+      "count": 115
+    },
+    {
+      "family": "EDC15C",
+      "count": 114
+    },
+    {
+      "family": "ME7.1",
+      "count": 114
+    },
+    {
+      "family": "EDC16U34_3.42",
+      "count": 105
+    },
+    {
+      "family": "EDC16C31",
+      "count": 97
+    },
+    {
+      "family": "EDC17CP04_4.1",
+      "count": 83
+    },
+    {
+      "family": "MG1CS002",
+      "count": 82
+    },
+    {
+      "family": "SIMOS18.10",
+      "count": 81
+    },
+    {
+      "family": "MED17",
+      "count": 79
+    },
+    {
+      "family": "MEVD17.2.8",
+      "count": 74
+    },
+    {
+      "family": "EDC17CP14_2.40",
+      "count": 72
+    },
+    {
+      "family": "DENSO",
+      "count": 71
+    },
+    {
+      "family": "EDC17CP20_2.7",
+      "count": 71
+    },
+    {
+      "family": "MG1",
+      "count": 68
+    },
+    {
+      "family": "SIMOS18.41",
+      "count": 66
+    },
+    {
+      "family": "ME7.6.2",
+      "count": 64
+    },
+    {
+      "family": "EDC16U1_5.41",
+      "count": 63
+    },
+    {
+      "family": "EDC17C46_2.5",
+      "count": 63
+    },
+    {
+      "family": "SIMOS22",
+      "count": 62
+    },
+    {
+      "family": "SIMOS18",
+      "count": 61
+    },
+    {
+      "family": "MED17.1.62",
+      "count": 60
+    },
+    {
+      "family": "EDC17CP14_2.3",
+      "count": 55
+    },
+    {
+      "family": "MEVD17.2",
+      "count": 54
+    },
+    {
+      "family": "MEVD17.2.4",
+      "count": 54
+    },
+    {
+      "family": "EDC16CP34_4.9",
+      "count": 49
+    },
+    {
+      "family": "EDC17CP20_2.39",
+      "count": 49
+    },
+    {
+      "family": "MD1CP004",
+      "count": 48
+    },
+    {
+      "family": "MED17.1",
+      "count": 45
+    },
+    {
+      "family": "ME7",
+      "count": 42
+    },
+    {
+      "family": "ME7.2",
+      "count": 42
+    },
+    {
+      "family": "EDC16U34_3.41",
+      "count": 41
+    },
+    {
+      "family": "EDC17U01_4.41",
+      "count": 41
+    },
+    {
+      "family": "EDC17CP04_4.4",
+      "count": 39
+    },
+    {
+      "family": "EDC17C46",
+      "count": 38
+    },
+    {
+      "family": "SID803",
+      "count": 38
+    },
+    {
+      "family": "EDC17CP20_2.4",
+      "count": 37
+    },
+    {
+      "family": "EDC16C35",
+      "count": 36
+    },
+    {
+      "family": "MEVD17.2.U",
+      "count": 36
+    },
+    {
+      "family": "EDC17CP14",
+      "count": 35
+    },
+    {
+      "family": "SIMOS19.2",
+      "count": 34
+    },
+    {
+      "family": "EDC15P",
+      "count": 30
+    },
+    {
+      "family": "EDC16CP31",
+      "count": 30
+    },
+    {
+      "family": "EDC17U01_4.31",
+      "count": 30
+    },
+    {
+      "family": "EDC17_CP02",
+      "count": 30
+    },
+    {
+      "family": "SID305",
+      "count": 30
+    },
+    {
+      "family": "DQ381",
+      "count": 28
+    },
+    {
+      "family": "EDC16U31_4.82",
+      "count": 28
+    },
+    {
+      "family": "MED9.51",
+      "count": 27
+    },
+    {
+      "family": "EDC16_0281011762",
+      "count": 26
+    },
+    {
+      "family": "SIMOS18.5",
+      "count": 26
+    },
+    {
+      "family": "MEVD17.2.G",
+      "count": 25
+    },
+    {
+      "family": "DCM3.7",
+      "count": 24
+    },
+    {
+      "family": "EDC16C34",
+      "count": 24
+    },
+    {
+      "family": "EDC16U31",
+      "count": 24
+    },
+    {
+      "family": "EDC16C39",
+      "count": 23
+    },
+    {
+      "family": "EDC17CP44",
+      "count": 23
+    },
+    {
+      "family": "SID201",
+      "count": 23
+    },
+    {
+      "family": "EDC17CP",
+      "count": 22
+    },
+    {
+      "family": "SID807",
+      "count": 22
+    },
+    {
+      "family": "EDC15C5",
+      "count": 21
+    },
+    {
+      "family": "EDC17CP24_2.10",
+      "count": 21
+    },
+    {
+      "family": "ME7.6.1",
+      "count": 21
+    },
+    {
+      "family": "EDC16CP34",
+      "count": 20
+    },
+    {
+      "family": "ME711",
+      "count": 20
+    },
+    {
+      "family": "MED17.1.1",
+      "count": 20
+    },
+    {
+      "family": "MED17.4.2",
+      "count": 20
+    },
+    {
+      "family": "MG1-C-JDP4.2",
+      "count": 20
+    },
+    {
+      "family": "DCM3.4",
+      "count": 18
+    },
+    {
+      "family": "EDC17CP24_2.3",
+      "count": 18
+    },
+    {
+      "family": "EDC17_CP09",
+      "count": 18
+    },
+    {
+      "family": "MEVD17.2.6",
+      "count": 18
+    },
+    {
+      "family": "DCM3.5",
+      "count": 17
+    },
+    {
+      "family": "EDC17C08",
+      "count": 17
+    },
+    {
+      "family": "SIMOS8.51",
+      "count": 16
+    },
+    {
+      "family": "SIMOS19.3",
+      "count": 15
+    },
+    {
+      "family": "DCM6.2",
+      "count": 14
+    },
+    {
+      "family": "EDC17C49",
+      "count": 14
+    },
+    {
+      "family": "MG1001A01C1394_MY19F00_ETK",
+      "count": 14
+    },
+    {
+      "family": "SIMOS18.6",
+      "count": 14
+    },
+    {
+      "family": "DCM3.2",
+      "count": 13
+    },
+    {
+      "family": "EDC16U31_4.47",
+      "count": 13
+    },
+    {
+      "family": "ETC3",
+      "count": 13
+    },
+    {
+      "family": "EDC16-0281011964",
+      "count": 12
+    },
+    {
+      "family": "SID301",
+      "count": 12
+    },
+    {
+      "family": "ME7.4.5",
+      "count": 11
+    },
+    {
+      "family": "MED9.1.2",
+      "count": 11
+    },
+    {
+      "family": "PCR2.1",
+      "count": 11
+    },
+    {
+      "family": "EDC16C33",
+      "count": 10
+    },
+    {
+      "family": "EDC16U1",
+      "count": 10
+    },
+    {
+      "family": "EDC16U31_3.47",
+      "count": 10
+    },
+    {
+      "family": "ME7.5.10",
+      "count": 10
+    },
+    {
+      "family": "SID307",
+      "count": 10
+    },
+    {
+      "family": "DQ250",
+      "count": 9
+    },
+    {
+      "family": "EDC16CP33",
+      "count": 9
+    },
+    {
+      "family": "EDC17C42",
+      "count": 9
+    },
+    {
+      "family": "EDC17C60",
+      "count": 9
+    },
+    {
+      "family": "EDC17U05_3.31",
+      "count": 9
+    },
+    {
+      "family": "ME7.3.2",
+      "count": 9
+    },
+    {
+      "family": "MED17.3.1",
+      "count": 9
+    },
+    {
+      "family": "MED9",
+      "count": 9
+    },
+    {
+      "family": "SID208",
+      "count": 9
+    },
+    {
+      "family": "SIMOS8.2",
+      "count": 9
+    },
+    {
+      "family": "8HPX",
+      "count": 8
+    }
+  ]
+}

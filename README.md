@@ -2,9 +2,10 @@
 
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-38bdf8?style=flat-square)
 ![ECU Families](https://img.shields.io/badge/ECU%20Families-45%2B%20Auto%20%26%20Heavy--Duty-22c55e?style=flat-square)
+![Reference Index](https://img.shields.io/badge/Indexed%20Reference%20Library-39.9%20GB%20%7C%2025%2C914%20Files-facc15?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/Free%20CLI-MIT-f97316?style=flat-square)
 
-Free zero-dependency **ECU Binary Identifier CLI** (`ecushield_free_scanner.py`) + reference guide for **Auto, Van, Euro 6 Truck & Heavy-Duty Rig** firmware architectures — built by **ECUShield Forensics Lab**.
+Free zero-dependency **ECU Binary Identifier CLI** (`ecushield_free_scanner.py`) + **100% private offline browser scanner** ([**Try Live Online / Offline →**](https://danielpoteca1-ops.github.io/ecushield-forensics/scanner.html)) backed by a **39.9 GB indexed engineering reference library** (**25,914** `.A2L`, `.OLS`, `.DAM`, `.KP`, `.HEX`, `.S19`, `.ODX`, `.BIN` metadata counts — *no proprietary OEM files hosted here*).
 
 ---
 
