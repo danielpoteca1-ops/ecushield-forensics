@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://danielpoteca1-ops.github.io/ecushield-forensics/sitemap.xml
